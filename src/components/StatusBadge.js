@@ -1,8 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, spacing, typography } from '../theme';
+import { colors, radius, spacing, typography } from '../constants';
 
-// Pieza reutilizable de UI: muestra un mensaje de estado dentro de una "píldora".
 export default function StatusBadge({ label }) {
   return (
     <View style={styles.badge}>
@@ -13,13 +12,13 @@ export default function StatusBadge({ label }) {
 
 const styles = StyleSheet.create({
   badge: {
-    backgroundColor: colors.accent,
+    backgroundColor: colors.secondary,
     paddingVertical: spacing.sm,
     paddingHorizontal: spacing.lg,
-    borderRadius: 999,
+    borderRadius: radius.pill,
   },
   label: {
-    color: colors.textOnAccent,
+    color: colors.textOnSecondary,
     fontSize: typography.body,
     fontWeight: '700',
   },

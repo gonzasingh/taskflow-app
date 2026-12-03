@@ -2,9 +2,8 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
 
 import StatusBadge from '../components/StatusBadge';
-import { colors, spacing, typography } from '../theme';
+import { colors, spacing, typography } from '../constants';
 
-// Pantalla de bienvenida: confirma que la estructura base y el renderizado funcionan.
 export default function WelcomeScreen() {
   return (
     <View style={styles.container}>
@@ -19,9 +18,9 @@ export default function WelcomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
-    alignItems: 'center', // centra horizontalmente
-    justifyContent: 'center', // centra verticalmente
+    backgroundColor: colors.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
     padding: spacing.lg,
   },
   title: {
@@ -32,7 +31,7 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontSize: typography.subtitle,
-    color: colors.textMuted,
+    color: colors.textOnPrimaryMuted,
     marginTop: spacing.sm,
     marginBottom: spacing.xl,
     textAlign: 'center',

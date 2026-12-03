@@ -7,20 +7,27 @@
 - [Node.js](https://nodejs.org/) (versión LTS)
 - La app **Expo Go** instalada en tu celular (Android / iOS), o un emulador de Android Studio / simulador de iOS.
 
+## Pantallas
+
+- **ProfileScreen**: es la que se ve al abrir la app. Muestra el componente `ProfileCard` con nombre, rol y foto.
+- **HomeScreen**: estructura de la pantalla de tareas, con tareas de ejemplo y varias `ProfileCard` con datos distintos.
+- **WelcomeScreen**: pantalla de bienvenida de la pre-entrega 1.
+
+`ProfileCard` recibe `name`, `role` e `image` por props.
 
 ## Estructura del proyecto
 
 ```
 taskflow-app/
-├── App.js                  # Punto de entrada: renderiza la pantalla de bienvenida
+├── App.js                  # Punto de entrada: renderiza la ProfileScreen
 ├── index.js                # Registro del componente raíz (generado por Expo)
 ├── app.json                # Configuración de Expo
 ├── package.json
 └── src/
-    ├── components/         # Piezas reutilizables de UI (ej. StatusBadge)
-    ├── screens/            # Vistas principales de la app (ej. WelcomeScreen)
+    ├── components/         # Piezas reutilizables de UI (ProfileCard, StatusBadge)
+    ├── screens/            # Vistas principales de la app (ProfileScreen, HomeScreen, WelcomeScreen)
     ├── services/           # Lógica de datos / APIs (se usará con Firebase)
-    ├── theme/              # Colores, espaciados y tipografías globales
+    ├── constants/          # Colores, espaciados y tipografías globales
     └── assets/
         ├── images/         # Imágenes e íconos locales
         └── fonts/          # Fuentes locales
