@@ -17,12 +17,12 @@
 
 ## Estructura del proyecto
 
-```
+```text
 taskflow-app/
 ├── App.js                  # Punto de entrada: renderiza la ProfileScreen
 ├── index.js                # Registro del componente raíz (generado por Expo)
 ├── app.json                # Configuración de Expo
-├── package.json
+├── package.json            # Dependencias y scripts
 └── src/
     ├── components/         # Piezas reutilizables de UI (ProfileCard, StatusBadge)
     ├── screens/            # Vistas principales de la app (ProfileScreen, HomeScreen, WelcomeScreen)
@@ -33,8 +33,16 @@ taskflow-app/
         └── fonts/          # Fuentes locales
 ```
 
-## Tecnologías
+## Personalización
 
-- React Native
-- Expo (Managed Workflow)
-- JavaScript
+Los estilos compartidos están centralizados en:
+
+- `src/constants/colors.js`
+- `src/constants/theme.js`
+- `src/constants/index.js`
+
+Esto permite modificar la paleta, el espaciado y la tipografía desde un único lugar.
+
+## Autor
+
+Gonza Singh
