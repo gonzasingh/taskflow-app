@@ -7,7 +7,7 @@ import { colors, spacing, typography } from '../constants';
 const USER = {
   name: 'Gonza Singh',
   role: 'Estudiante de Desarrollo Mobile',
-  image: require('../assets/images/profile.jpg'),
+  image: 'https://i.pravatar.cc/300?img=12',
 };
 
 export default function ProfileScreen() {

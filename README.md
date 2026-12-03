@@ -7,9 +7,17 @@
 - [Node.js](https://nodejs.org/) (versión LTS)
 - La app **Expo Go** instalada en tu celular (Android / iOS), o un emulador de Android Studio / simulador de iOS.
 
+## Cómo ejecutarlo
+
+1. Clonar el repo: `git clone https://github.com/gonzasingh/taskflow-app.git`
+2. Instalar las dependencias: `npm install`
+3. Iniciar el proyecto: `npx expo start`
+4. Escanear el QR con Expo Go.
+
 ## Pantallas
 
-- **ProfileScreen**: es la que se ve al abrir la app. Muestra el componente `ProfileCard` con nombre, rol y foto.
+- **AddTaskScreen**: es la que se ve al abrir la app. Formulario para crear tareas (título, descripción y categoría) con validación de campos.
+- **ProfileScreen**: muestra el componente `ProfileCard` con nombre, rol y foto.
 - **HomeScreen**: estructura de la pantalla de tareas, con tareas de ejemplo y varias `ProfileCard` con datos distintos.
 - **WelcomeScreen**: pantalla de bienvenida de la pre-entrega 1.
 
@@ -17,15 +25,15 @@
 
 ## Estructura del proyecto
 
-```text
+```
 taskflow-app/
-├── App.js                  # Punto de entrada: renderiza la ProfileScreen
+├── App.js                  # Punto de entrada: renderiza la AddTaskScreen
 ├── index.js                # Registro del componente raíz (generado por Expo)
 ├── app.json                # Configuración de Expo
-├── package.json            # Dependencias y scripts
+├── package.json
 └── src/
-    ├── components/         # Piezas reutilizables de UI (ProfileCard, StatusBadge)
-    ├── screens/            # Vistas principales de la app (ProfileScreen, HomeScreen, WelcomeScreen)
+    ├── components/         # Piezas reutilizables de UI (ProfileCard, FormInput, CategorySelector, StatusBadge)
+    ├── screens/            # Vistas principales de la app (AddTaskScreen, ProfileScreen, HomeScreen, WelcomeScreen)
     ├── services/           # Lógica de datos / APIs (se usará con Firebase)
     ├── constants/          # Colores, espaciados y tipografías globales
     └── assets/
@@ -33,16 +41,8 @@ taskflow-app/
         └── fonts/          # Fuentes locales
 ```
 
-## Personalización
+## Tecnologías
 
-Los estilos compartidos están centralizados en:
-
-- `src/constants/colors.js`
-- `src/constants/theme.js`
-- `src/constants/index.js`
-
-Esto permite modificar la paleta, el espaciado y la tipografía desde un único lugar.
-
-## Autor
-
-Gonza Singh
+- React Native
+- Expo (Managed Workflow)
+- JavaScript
