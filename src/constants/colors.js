@@ -1,6 +1,7 @@
 export const colors = {
   primary: '#4338CA',
   primaryDark: '#312E81',
+  primaryDisabled: '#A5A3E0',
   secondary: '#34D399',
   background: '#F3F4F8',
   surface: '#FFFFFF',
@@ -10,5 +11,6 @@ export const colors = {
   textOnPrimary: '#FFFFFF',
   textOnPrimaryMuted: '#C7D2FE',
   textOnSecondary: '#064E3B',
+  error: '#DC2626',
   shadow: '#000000',
 };
