@@ -1,6 +1,7 @@
+import { MaterialIcons } from '@expo/vector-icons';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-import { CATEGORIES, colors, radius, spacing, typography } from '../constants';
+import { CATEGORIES, colors, shape, spacing, typography } from '../constants';
 
 export default function CategorySelector({ value, onChange }) {
   return (
@@ -12,11 +13,18 @@ export default function CategorySelector({ value, onChange }) {
           return (
             <TouchableOpacity
               key={category}
-              style={selected ? styles.chipSelected : styles.chip}
+              style={[styles.chip, selected && styles.chipSelected]}
               onPress={() => onChange(category)}
               activeOpacity={0.7}
             >
-              <Text style={selected ? styles.chipTextSelected : styles.chipText}>
+              {selected && (
+                <MaterialIcons
+                  name="check"
+                  size={18}
+                  color={colors.onSecondaryContainer}
+                />
+              )}
+              <Text style={[styles.chipText, selected && styles.chipTextSelected]}>
                 {category}
               </Text>
             </TouchableOpacity>
@@ -32,42 +40,35 @@ const styles = StyleSheet.create({
     marginBottom: spacing.lg,
   },
   label: {
-    color: colors.text,
-    fontSize: typography.body,
-    fontWeight: '700',
+    ...typography.bodySmall,
+    color: colors.onSurfaceVariant,
     marginBottom: spacing.sm,
+    marginHorizontal: spacing.md,
   },
   options: {
     flexDirection: 'row',
     flexWrap: 'wrap',
+    gap: spacing.sm,
   },
   chip: {
-    backgroundColor: colors.surface,
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    borderRadius: radius.pill,
-    paddingVertical: spacing.sm,
-    paddingHorizontal: spacing.md,
-    marginRight: spacing.sm,
-    marginBottom: spacing.sm,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    height: 32,
+    paddingHorizontal: 12,
+    borderRadius: shape.small,
+    borderWidth: 1,
+    borderColor: colors.outline,
   },
   chipSelected: {
-    backgroundColor: colors.primary,
-    borderWidth: 1.5,
-    borderColor: colors.primary,
-    borderRadius: radius.pill,
-    paddingVertical: spacing.sm,
-    paddingHorizontal: spacing.md,
-    marginRight: spacing.sm,
-    marginBottom: spacing.sm,
+    backgroundColor: colors.secondaryContainer,
+    borderColor: colors.secondaryContainer,
   },
   chipText: {
-    color: colors.text,
-    fontSize: typography.body,
+    ...typography.labelLarge,
+    color: colors.onSurfaceVariant,
   },
   chipTextSelected: {
-    color: colors.textOnPrimary,
-    fontSize: typography.body,
-    fontWeight: '700',
+    color: colors.onSecondaryContainer,
   },
 });

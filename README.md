@@ -16,26 +16,28 @@
 
 ## Pantallas
 
-- **AddTaskScreen**: es la que se ve al abrir la app. Formulario para crear tareas (título, descripción y categoría) con validación de campos.
-- **ProfileScreen**: muestra el componente `ProfileCard` con nombre, rol y foto.
-- **HomeScreen**: estructura de la pantalla de tareas, con tareas de ejemplo y varias `ProfileCard` con datos distintos.
-- **WelcomeScreen**: pantalla de bienvenida de la pre-entrega 1.
+- **HomeScreen**: es la que se ve al abrir la app. Muestra el `ProfileCard`, el formulario para crear tareas (título, descripción y categoría, con validación de campos) y la lista de tareas. Mientras no haya tareas se muestra el `EmptyState`. El estado `tasks` y el estado `selectedTask` viven acá.
+- **TaskDetailScreen**: se abre al tocar una tarea de la lista. Muestra título, estado, categoría, descripción y fecha de creación. El botón "Volver" regresa a la lista.
 
-`ProfileCard` recibe `name`, `role` e `image` por props.
+Todavía no se usa React Navigation: cuando `selectedTask` tiene una tarea, `HomeScreen` renderiza el detalle en lugar de la lista y el formulario.
+
+Cada tarea se guarda con este formato: `id`, `title`, `description`, `category`, `completed` y `createdAt`.
 
 ## Estructura del proyecto
 
 ```
 taskflow-app/
-├── App.js                  # Punto de entrada: renderiza la AddTaskScreen
+├── App.js                  # Punto de entrada: renderiza la HomeScreen
 ├── index.js                # Registro del componente raíz (generado por Expo)
 ├── app.json                # Configuración de Expo
+├── eslint.config.js        # Configuración de ESLint
 ├── package.json
 └── src/
-    ├── components/         # Piezas reutilizables de UI (ProfileCard, FormInput, CategorySelector, StatusBadge)
-    ├── screens/            # Vistas principales de la app (AddTaskScreen, ProfileScreen, HomeScreen, WelcomeScreen)
+    ├── components/         # Piezas reutilizables de UI (TopAppBar, ProfileCard, TaskForm, FormInput, CategorySelector, TaskItem, EmptyState, InfoChip, Button)
+    ├── screens/            # Pantallas de la app (HomeScreen, TaskDetailScreen)
     ├── services/           # Lógica de datos / APIs (se usará con Firebase)
-    ├── constants/          # Colores, espaciados y tipografías globales
+    ├── constants/          # Colores, espaciados, tipografías y categorías
+    ├── utils/              # Funciones auxiliares (formatDate)
     └── assets/
         ├── images/         # Imágenes e íconos locales
         └── fonts/          # Fuentes locales
@@ -46,3 +48,6 @@ taskflow-app/
 - React Native
 - Expo (Managed Workflow)
 - JavaScript
+- Material Design 3 (estilos propios con StyleSheet)
+- @expo/vector-icons
+- ESLint (`npm run lint`)

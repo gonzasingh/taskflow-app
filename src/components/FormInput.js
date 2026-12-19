@@ -1,34 +1,43 @@
 import { useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { colors, radius, spacing, typography } from '../constants';
+import { colors, shape, spacing, typography } from '../constants';
 
 export default function FormInput({ label, error, multiline, onBlur, ...props }) {
   const [focused, setFocused] = useState(false);
 
-  let borderColor = colors.border;
-  if (error) {
-    borderColor = colors.error;
-  } else if (focused) {
-    borderColor = colors.primary;
-  }
-
   return (
     <View style={styles.field}>
-      <Text style={styles.label}>{label}</Text>
-      <TextInput
-        {...props}
-        multiline={multiline}
-        style={[styles.input, multiline && styles.multiline, { borderColor }]}
-        placeholderTextColor={colors.textMuted}
-        selectionColor={colors.primary}
-        onFocus={() => setFocused(true)}
-        onBlur={() => {
-          setFocused(false);
-          if (onBlur) onBlur();
-        }}
-      />
-      {error ? <Text style={styles.error}>{error}</Text> : null}
+      <View
+        style={[
+          styles.container,
+          focused && styles.containerFocused,
+          error && styles.containerError,
+        ]}
+      >
+        <Text
+          style={[
+            styles.label,
+            focused && styles.labelFocused,
+            error && styles.labelError,
+          ]}
+        >
+          {label}
+        </Text>
+        <TextInput
+          {...props}
+          multiline={multiline}
+          style={[styles.input, multiline && styles.inputMultiline]}
+          placeholderTextColor={colors.outline}
+          selectionColor={colors.primary}
+          onFocus={() => setFocused(true)}
+          onBlur={() => {
+            setFocused(false);
+            onBlur?.();
+          }}
+        />
+      </View>
+      {error ? <Text style={styles.supportingText}>{error}</Text> : null}
     </View>
   );
 }
@@ -37,28 +46,47 @@ const styles = StyleSheet.create({
   field: {
     marginBottom: spacing.md,
   },
+  container: {
+    backgroundColor: colors.surfaceContainerHighest,
+    borderTopLeftRadius: shape.extraSmall,
+    borderTopRightRadius: shape.extraSmall,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.onSurfaceVariant,
+    paddingHorizontal: spacing.md,
+    paddingTop: spacing.sm,
+  },
+  containerFocused: {
+    borderBottomWidth: 2,
+    borderBottomColor: colors.primary,
+  },
+  containerError: {
+    borderBottomWidth: 2,
+    borderBottomColor: colors.error,
+  },
   label: {
-    color: colors.text,
-    fontSize: typography.body,
-    fontWeight: '700',
-    marginBottom: spacing.sm,
+    ...typography.bodySmall,
+    color: colors.onSurfaceVariant,
+  },
+  labelFocused: {
+    color: colors.primary,
+  },
+  labelError: {
+    color: colors.error,
   },
   input: {
-    backgroundColor: colors.surface,
-    borderWidth: 1.5,
-    borderRadius: radius.sm,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm + 4,
-    color: colors.text,
-    fontSize: typography.subtitle - 2,
+    ...typography.bodyLarge,
+    color: colors.onSurface,
+    paddingVertical: spacing.xs,
+    paddingBottom: spacing.sm,
   },
-  multiline: {
-    minHeight: 110,
+  inputMultiline: {
+    minHeight: 96,
     textAlignVertical: 'top',
   },
-  error: {
+  supportingText: {
+    ...typography.bodySmall,
     color: colors.error,
-    fontSize: typography.caption,
     marginTop: spacing.xs,
+    marginHorizontal: spacing.md,
   },
 });

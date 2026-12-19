@@ -1,5 +1,12 @@
-import AddTaskScreen from './src/screens/AddTaskScreen';
+import { StatusBar } from 'expo-status-bar';
+
+import HomeScreen from './src/screens/HomeScreen';
 
 export default function App() {
-  return <AddTaskScreen />;
+  return (
+    <>
+      <HomeScreen />
+      <StatusBar style="dark" />
+    </>
+  );
 }
